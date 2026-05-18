@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Belajar Haji & Umroh — Zavira Haramain</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Gaya tambahan khusus belajar.html */
+    body { overflow: hidden; }
+    .content-panel { display: none; animation: fadeIn 0.35s ease; }
+    @keyframes fadeIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+
+    /* Ringkasan bab */
+    .summary-card {
+      background: linear-gradient(135deg, var(--primary-light), #fff);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      margin-bottom: 24px;
+    }
+    .summary-card h4 { color: var(--primary); font-size:0.88rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:8px; }
+    .summary-card p { font-size:0.93rem; color: var(--text-muted); line-height:1.7; margin:0; }
+
+    /* Tag badge tipe konten */
+    .content-type-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--secondary-light); color: #8a6520;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.05em;
+      padding: 4px 12px; border-radius: var(--radius-full);
+      text-transform: uppercase;
+    }
+
+    /* Doa card */
+    .doa-card {
+      background: var(--bg-dark);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    }
+    .doa-card img {
+      width: 100%; display: block;
+      object-fit: contain;
+      max-height: 320px;
+      background: #0d2b1a;
+    }
+    .doa-card-label {
+      padding: 12px 16px;
+      background: rgba(255,255,255,0.05);
+      color: rgba(255,255,255,0.7);
+      font-size: 0.82rem;
+      text-align: center;
+    }
+
+    /* Grid doa */
+    .doa-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    @media(max-width:600px) { .doa-grid { grid-template-columns: 1fr; } }
+
+    /* Step alur */
+    .step-list { display: flex; flex-direction: column; gap: 0; }
+    .step-item {
+      display: flex; gap: 20px; align-items: flex-start;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--card-border);
+      position: relative;
+    }
+    .step-item:last-child { border-bottom: none; }
+    .step-num {
+      width: 44px; height: 44px; flex-shrink: 0;
+      background: var(--primary); color: #fff;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-size: 1.2rem; font-weight: 700;
+      box-shadow: 0 4px 12px rgba(26,122,74,0.3);
+    }
+    .step-content h4 { font-size: 1rem; font-weight: 700; color: var(--text-main); margin-bottom: 6px; }
+    .step-content p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.65; margin: 0; }
+
+    /* Adab list */
+    .adab-list { display: flex; flex-direction: column; gap: 10px; }
+    .adab-item {
+      display: flex; gap: 14px; align-items: flex-start;
+      background: var(--bg-section); border-radius: var(--radius-sm);
+      padding: 14px 16px;
+    }
+    .adab-num {
+      width: 28px; height: 28px; flex-shrink: 0;
+      background: var(--primary); color: #fff;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.78rem; font-weight: 700;
+    }
+    .adab-item p { font-size: 0.91rem; color: var(--text-muted); margin: 0; line-height: 1.6; }
+    .adab-item strong { color: var(--text-main); }
+
+    /* Tabel syarat */
+    .syarat-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 0.92rem; }
+    .syarat-table th { background: var(--primary); color: #fff; padding: 12px 16px; text-align: left; font-weight: 700; }
+    .syarat-table td { padding: 11px 16px; border-bottom: 1px solid var(--card-border); color: var(--text-muted); vertical-align: top; }
+    .syarat-table tr:last-child td { border-bottom: none; }
+    .syarat-table tr:nth-child(even) td { background: var(--bg-section); }
+
+    /* Ayat Arab */
+    .arabic-text {
+      font-family: 'Amiri', serif;
+      font-size: 1.6rem;
+      color: var(--primary-dark);
+      text-align: right;
+      line-height: 2.2;
+      direction: rtl;
+      background: var(--primary-light);
+      border-radius: var(--radius-sm);
+      padding: 16px 20px;
+      margin-bottom: 8px;
+    }
+    .arabic-latin { font-size:0.9rem; color:var(--text-muted); font-style:italic; margin-bottom:4px; }
+    .arabic-arti  { font-size:0.9rem; color:var(--text-muted); margin-bottom:20px; }
+  </style>
+</head>
+<body class="lms-body">
+
+  <!-- ========== HEADER LMS ========== -->
+  <header class="lms-header">
+    <div class="lms-header-left">
+      <!-- Tombol kembali ke landing page -->
+      <a href="index.html" class="lms-back-btn">← Beranda</a>
+      <div>
+        <div class="lms-header-title">🕋 Zavira Haramain</div>
+        <div class="lms-header-subtitle">Belajar Haji & Umroh</div>
+      </div>
+    </div>
+    <!-- Progress bar -->
+    <div class="lms-progress-wrap">
+      <span>Progress:</span>
+      <div class="lms-progress-bar">
+        <div class="lms-progress-fill" id="progressFill" style="width:5%"></div>
+      </div>
+      <span id="progressText">5%</span>
+    </div>
+  </header>
+
+  <!-- ========== WRAPPER LMS: Sidebar + Konten ========== -->
+  <div class="lms-wrapper">
+
+    <!-- ========== SIDEBAR (Daftar Bab & Subbab) ========== -->
+    <aside class="lms-sidebar">
+      <div class="sidebar-header">
+        <!-- Tombol toggle sidebar di mobile -->
+        <button class="sidebar-toggle-btn" id="sidebarToggle">
+          <span>📚 Daftar Materi</span>
+          <span class="toggle-arrow">▼</span>
+        </button>
+        <div class="sidebar-title" style="display:none">Daftar Bab</div>
+      </div>
+
+      <!-- Navigasi Bab & Subbab -->
+      <nav class="bab-nav" id="babNav">
+
+        <!-- BAB 1 -->
+        <div class="bab-item">
+          <button class="bab-btn">
+            <span class="bab-btn-left">
+              <span class="bab-icon">📖</span>
+              Bab 1: Konsep Dasar
+            </span>
+            <span class="bab-arrow">▶</span>
+          </button>
+          <ul class="subbab-list">
+            <li><span class="subbab-link" data-target="panel-ringkasan-1"><span class="subbab-dot"></span>Ringkasan Bab 1</span></li>
+            <li><span class="subbab-link" data-target="panel-1-1"><span class="subbab-dot"></span>1.1 Pengertian Haji & Umroh</span></li>
+            <li><span class="subbab-link" data-target="panel-1-2"><span class="subbab-dot"></span>1.2 Hukum Haji & Umroh</span></li>
+            <li><span class="subbab-link" data-target="panel-1-3"><span class="subbab-dot"></span>1.3 Perbedaan Haji & Umroh</span></li>
+            <li><span class="subbab-link" data-target="panel-1-4"><span class="subbab-dot"></span>1.4 Syarat Wajib</span></li>
+            <li><span class="subbab-link" data-target="panel-1-5"><span class="subbab-dot"></span>1.5 Dalil & Niat</span></li>
+            <li><span class="subbab-link" data-target="panel-1-6"><span class="subbab-dot"></span>1.6 Hal yang Membatalkan</span></li>
+            <li><span class="subbab-link" data-target="panel-1-7"><span class="subbab-dot"></span>📝 Kuis Bab 1</span></li>
+            <li><span class="subbab-link" data-target="panel-1-8"><span class="subbab-dot"></span>🎮 Game Haji Ninja</span></li>
+          </ul>
+        </div>
+
+        <!-- BAB 2 -->
+        <div class="bab-item">
+          <button class="bab-btn">
+            <span class="bab-btn-left">
+              <span class="bab-icon">🗺️</span>
+              Bab 2: Alur Rangkaian Ibadah
+            </span>
+            <span class="bab-arrow">▶</span>
+          </button>
+          <ul class="subbab-list">
+            <li><span class="subbab-link" data-target="panel-ringkasan-2"><span class="subbab-dot"></span>Ringkasan Bab 2</span></li>
+            <li><span class="subbab-link" data-target="panel-2-1"><span class="subbab-dot"></span>2.1 Alur Ibadah Haji</span></li>
+            <li><span class="subbab-link" data-target="panel-2-2"><span class="subbab-dot"></span>2.2 Alur Ibadah Umroh</span></li>
+            <li><span class="subbab-link" data-target="panel-2-3"><span class="subbab-dot"></span>📝 Kuis Bab 2</span></li>
+            <li><span class="subbab-link" data-target="panel-2-4"><span class="subbab-dot"></span>🎮 Game Haji Flow</span></li>
+          </ul>
+        </div>
+
+        <!-- BAB 3 -->
+        <div class="bab-item">
+          <button class="bab-btn">
+            <span class="bab-btn-left">
+              <span class="bab-icon">🕌</span>
+              Bab 3: Ziarah & Kota Suci
+            </span>
+            <span class="bab-arrow">▶</span>
+          </button>
+          <ul class="subbab-list">
+            <li><span class="subbab-link" data-target="panel-ringkasan-3"><span class="subbab-dot"></span>Ringkasan Bab 3</span></li>
+            <li><span class="subbab-link" data-target="panel-3-1"><span class="subbab-dot"></span>3.1 Keutamaan Makkah & Madinah</span></li>
+            <li><span class="subbab-link" data-target="panel-3-2"><span class="subbab-dot"></span>3.2 Adab di Masjid Nabawi</span></li>
+            <li><span class="subbab-link" data-target="panel-3-3"><span class="subbab-dot"></span>3.3 Adab di Masjidil Haram</span></li>
+            <li><span class="subbab-link" data-target="panel-3-4"><span class="subbab-dot"></span>3.4 Situs Sejarah (Video)</span></li>
+            <li><span class="subbab-link" data-target="panel-3-5"><span class="subbab-dot"></span>📝 Kuis Bab 3</span></li>
+            <li><span class="subbab-link" data-target="panel-3-6"><span class="subbab-dot"></span>🎮 Game Tur Bus</span></li>
+          </ul>
+        </div>
+
+        <!-- BAB 4 -->
+        <div class="bab-item">
+          <button class="bab-btn">
+            <span class="bab-btn-left">
+              <span class="bab-icon">🤲</span>
+              Bab 4: Kumpulan Doa
+            </span>
+            <span class="bab-arrow">▶</span>
+          </button>
+          <ul class="subbab-list">
+            <li><span class="subbab-link" data-target="panel-ringkasan-4"><span class="subbab-dot"></span>Ringkasan Bab 4</span></li>
+            <li><span class="subbab-link" data-target="panel-4-doa"><span class="subbab-dot"></span>Semua Doa Manasik</span></li>
+            <li><span class="subbab-link" data-target="panel-4-kuis"><span class="subbab-dot"></span>📝 Kuis Doa</span></li>
+          </ul>
+        </div>
+
+      </nav>
+    </aside>
+
+    <!-- ========== AREA KONTEN UTAMA ========== -->
+    <main class="lms-content">
+      <div class="content-area">
+
+        <!-- ======= RINGKASAN BAB 1 ======= -->
+        <div class="content-panel" id="panel-ringkasan-1">
+          <div class="content-breadcrumb"><span>Bab 1</span><span class="breadcrumb-sep">›</span><span>Ringkasan</span></div>
+          <h1 class="content-title">Ringkasan Bab 1: Konsep Dasar Haji & Umroh</h1>
+          <div class="content-meta">
+            <span class="meta-tag">Ringkasan</span>
+            <span>📖 Bab 1</span>
+          </div>
+          <div class="content-block">
+            <div class="summary-card">
+              <h4>1.1 | Pengertian & Perbedaan Haji vs Umroh</h4>
+              <p>Haji: menyengaja mendatangi Baitullah pada waktu tertentu dengan amalan tertentu. Umroh: ziarah ke Baitullah untuk tawaf, sa'i, dan bercukur.</p>
+            </div>
+            <img src="https://i.ibb.co.com/bM8TPNmD/Screenshot-2026-05-18-092104.png" alt="Infografis Pengertian Haji Umroh" class="content-img" onerror="this.style.display='none'" />
+            <div class="summary-card">
+              <h4>1.2 | Syarat Wajib Haji & Umroh</h4>
+              <p>Syarat wajib = ketentuan agar seseorang TERKENA kewajiban haji. Jika belum terpenuhi, belum wajib haji.</p>
+            </div>
+            <img src="https://i.ibb.co.com/TBHgt4Fb/Screenshot-2026-05-18-092134.png" alt="Tabel Syarat Wajib Haji Umroh" class="content-img" onerror="this.style.display='none'" />
+          </div>
+        </div>
+
+        <!-- ======= 1.1 Pengertian ======= -->
+        <div class="content-panel" id="panel-1-1">
+          <div class="content-breadcrumb"><span>Bab 1</span><span class="breadcrumb-sep">›</span><span>1.1 Pengertian Haji & Umroh</span></div>
+          <h1 class="content-title">Pengertian Haji & Umroh</h1>
+          <div class="content-meta"><span class="meta-tag">Materi</span></div>
+          <div class="info-box">💡 Memahami pengertian dasar adalah langkah pertama dalam mempelajari ibadah haji dan umroh.</div>
+          <div class="content-block">
+            <h3>Pengertian Haji</h3>
+            <p>Secara harfiah, <strong>Haji</strong> dapat diartikan sebagai tujuan, maksud, dan menyengaja, yaitu bermaksud mendatangi tempat yang diagungkan, mendatangi secara fisik dan jiwa ke Baitullah untuk menunaikan amalan-amalan tertentu atau mengunjungi tempat-tempat tertentu pada waktu tertentu.</p>
+            <h3>Pengertian Umroh</h3>
+            <p><strong>Umrah</strong> secara harfiah berarti ziarah atau berziarah ke tempat yang mulia "Baitullah" untuk melaksanakan amalan-amalan tertentu yang terdiri atas tawaf, sa'i dan bercukur.</p>
+            <div class="info-box">📅 <strong>Waktu Haji:</strong> Bulan-bulan haji (Syawal, Zulkaidah, 10 hari pertama Zulhijjah). <strong>Umroh:</strong> Bisa kapan saja sepanjang tahun.</div>
+          </div>
+        </div>
+
+        <!-- ======= 1.2 Hukum ======= -->
+        <div class="content-panel" id="panel-1-2">
+          <div class="content-breadcrumb"><span>Bab 1</span><span class="breadcrumb-sep">›</span><span>1.2 Hukum Haji & Umroh</span></div>
+          <h1 class="content-title">Hukum Haji & Umroh</h1>
+          <div class="content-meta"><span class="meta-tag">Materi</span></div>
+          <div class="content-block">
+            <div class="info-box">🌟 Haji merupakan <strong>rukun Islam yang kelima</strong> yang diwajibkan bagi seorang Muslim yang memiliki kemampuan untuk melaksanakan sekali sepanjang hidupnya.</div>
+            <h3>Hikmah Ibadah Haji</h3>
+            <div class="adab-list">
+              <div class="adab-item"><div class="adab-num">1</div><p><strong>Memperteguh iman dan takwa</strong> kepada Allah SWT.</p></div>
+              <div class="adab-item"><div class="adab-num">2</div><p><strong>Pembentukan akhlak mulia</strong> — ibadah haji adalah tindak lanjut pembentukan sikap mental yang mulia.</p></div>
+              <div class="adab-item"><div class="adab-num">3</div><p><strong>Persatuan umat Islam</strong> — memperkuat persatuan dan kesatuan umat Islam sedunia.</p></div>
+              <div class="adab-item"><div class="adab-num">4</div><p><strong>Memperkuat fisik dan mental</strong> — ibadah haji memerlukan persiapan fisik yang kuat dan kesabaran.</p></div>
+              <div class="adab-item"><div class="adab-num">5</div><p><strong>Menumbuhkan semangat berkorban</strong> — baik harta, tenaga, serta waktu untuk melaksanakannya.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ======= 1.3 Perbedaan ======= -->
+        <div class="content-panel" id="panel-1-3">
+          <div class="content-breadcrumb"><span>Bab 1</span><span class="breadcrumb-sep">›</span><span>1.3 Perbedaan Haji & Umroh</span></div>
+          <h1 class="content-title">Perbedaan Haji & Umroh</h1>
+          <div class="content-meta"><span class="meta-tag">Materi</span></div>
+          <div class="content-block">
+            <img src="https://i.ibb.co.com/Xf0K8t76/Chat-GPT-Image-May-2-2026-03-10-06-PM.png" alt="Infografis Perbedaan Haji dan Umroh" class="content-img" onerror="this.style.display='none'" />
+            <p class="img-caption">Infografis perbandingan haji dan umroh</p>
+          </div>
+        </div>
+
+        <!-- ======= 1.4 Syarat Wajib ======= -->
+        <div class="content-panel" id="panel-1-4">
+          <div class="content-breadcrumb"><span>Bab 1</span><span class="breadcrumb-sep">›</span><span>1.4 Syarat Wajib</span></div>
+          <h1 class="content-title">Syarat Wajib Haji & Umroh</h1>
+          <div class="content-meta"><span class="meta-tag">Materi</span></div>
+          <div class="info-box">ℹ️ Syarat wajib haji adalah ketentuan yang harus dipenuhi agar seseorang terkena kewajiban melaksanakan ibadah haji.</div>
+          <div class="content-block">
+            <table class="syarat-table">
+              <thead><tr><th>#</th><th>Syarat</th><th>Penjelasan Singkat</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td><strong>Islam</strong></td><td>Hanya diwajibkan kepada orang yang telah memeluk agama Islam.</td></tr>
+                <tr><td>2</td><td><strong>Baligh</strong></td><td>Telah mencapai usia dewasa menurut syariat (tanda haid/mimpi basah/15 tahun).</td></tr>
+                <tr><td>3</td><td><strong>Berakal (Aqil)</strong></td><td>Memiliki kemampuan berpikir. Orang gila tidak dibebani kewajiban haji.</td></tr>
+                <tr><td>4</td><td><strong>Merdeka</strong></td><td>Bukan hamba sahaya (sudah tidak relevan di zaman modern).</td></tr>
+                <tr><td>5</td><td><strong>Mampu (Istitha'ah)</strong></td><td>Meliputi kemampuan fisik, finansial, keamanan perjalanan, dan mahram bagi perempuan.</td></tr>
+              </tbody>
+            </table>
+            <h3>Detail Kemampuan (Istitha'ah)</h3>
+            <div class="adab-list">
+              <div class="adab-item"><div class="adab-num">a</div><p><strong>Kemampuan Fisik:</strong> Sehat dan kuat menjalankan rangkaian ibadah (thawaf, sa'i, wukuf).</p></div>
+              <div class="adab-item"><div class="adab-num">b</div><p><strong>Kemampuan Finansial:</strong> Memiliki biaya transportasi, akomodasi, konsumsi tanpa mengorbankan kebutuhan pokok keluarga.</p></div>
+              <div class="adab-item"><div class="adab-num">c</div><p><strong>Keamanan Perjalanan:</strong> Perjalanan dalam kondisi aman dari segi transportasi dan situasi.</p></div>
+              <div class="adab-item"><div class="adab-num">d</div><p><strong>Mahram bagi Perempuan:</strong> Didampingi mahram atau berada dalam rombongan yang aman dan terpercaya.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ======= 1.5 Dalil & Niat ======= -->
+        <div class="content-panel" id="panel-1-5">
+          <div class="content-breadcrumb"><span>Bab 1</span><span class="breadcrumb-sep">›</span><span>1.5 Dalil & Niat</span></div>
+          <h1 class="content-title">Dalil & Niat Haji dan Umroh</h1>
+          <div class="content-meta"><span class="meta-tag content-type-tag">📽️ Video Canva</span></div>
+          <div class="content-block">
+            <div class="arabic-text">وَلِلّٰهِ عَلَى النَّاسِ حِجُّ الْبَيْتِ مَنِ اسْتَطَاعَ اِلَيْهِ سَبِيْلًا</div>
+            <p class="arabic-latin">Walillāhi 'alan-nāsi ḥijjul-baiti manistathā'a ilaihi sabīlā</p>
+            <p class="arabic-arti"><em>"Dan (di antara) kewajiban manusia terhadap Allah adalah melaksanakan ibadah haji ke Baitullah, yaitu bagi orang-orang yang mampu mengadakan perjalanan ke sana." (QS. Ali Imran: 97)</em></p>
+            <!-- Video Canva Dalil Niat -->
+            <div class="embed-container">
+              <iframe loading="lazy" src="https://www.canva.com/design/DAHJ7nq0UsI/ITFDrtLM-NRv3-eEn2zywQ/watch?embed" allowfullscreen="allowfullscreen" allow="fullscreen"></iframe>
+            </div>
+            <p class="img-caption">Video presentasi Dalil dan Niat Haji & Umroh oleh Muhammad Rifad Ramadhani</p>
+          </div>
+        </div>
+
+        <!-- ======= 1.6 Hal Membatalkan ======= -->
+        <div class="content-panel" id="panel-1-6">
+          <div class="content-breadcrumb"><span>Bab 1</span><span class="breadcrumb-sep">›</span><span>1.6 Hal yang Membatalkan</span></div>
+          <h1 class="content-title">Hal-Hal yang Membatalkan Haji & Umroh</h1>
+          <div class="content-meta"><span class="meta-tag">Materi</span></div>
+          <div class="content-block">
+            <img src="https://i.ibb.co.com/FbGBwfkp/Screenshot-2026-05-18-103447.png" alt="Hal yang Membatalkan Haji dan Umroh" class="content-img" onerror="this.style.display='none'" />
+            <p class="img-caption">Infografis hal-hal yang membatalkan haji dan umroh</p>
+          </div>
+        </div>
+
+        <!-- ======= 1.7 Kuis ======= -->
+        <div class="content-panel" id="panel-1-7">
+          <div class="content-breadcrumb"><span>Bab 1</span><span class="breadcrumb-sep">›</span><span>Kuis Bab 1</span></div>
+          <h1 class="content-title">📝 Kuis: Konsep Dasar Haji & Umroh</h1>
+          <div class="content-meta"><span class="meta-tag content-type-tag">📝 Kuis Google Form</span></div>
+          <div class="content-block">
+            <div class="info-box">🎯 Uji pemahamanmu tentang konsep dasar haji dan umroh! Kerjakan kuis berikut dengan jujur.</div>
+            <a href="https://forms.gle/5J1dFL5NMf3E3eit6" target="_blank" class="quiz-btn">
+              📝 Kerjakan Kuis Bab 1 →
+            </a>
+            <p style="font-size:0.85rem; color:var(--text-muted); margin-top:8px;">Kuis akan terbuka di tab baru. Pastikan koneksi internet aktif.</p>
+          </div>
+        </div>
+
+        <!-- ======= 1.8 Game Haji Ninja ======= -->
+        <div class="content-panel" id="panel-1-8">
+          <div class="content-breadcrumb"><span>Bab 1</span><span class="breadcrumb-sep">›</span><span>Game Haji Ninja</span></div>
+          <h1 class="content-title">🎮 Game: Haji Ninja</h1>
+          <div class="content-meta"><span class="meta-tag content-type-tag">🎮 Mini Game</span></div>
+          <div class="content-block">
+            <div class="info-box">🎯 Iris jawaban yang BENAR sesuai target! Hindari jawaban yang salah agar tidak kehilangan nyawa. Materi: Syarat, Rukun & Hal yang Membatalkan Haji.</div>
+            <div class="game-container">
+              <iframe id="game1-frame" src="about:blank" allowfullscreen></iframe>
+            </div>
+            <p style="font-size:0.85rem;color:var(--text-muted);margin-top:8px;">Jika game tidak muncul, klik tombol di bawah ini.</p>
+            <button onclick="loadGame1()" class="quiz-btn" style="margin-top:8px;">▶ Muat Game</button>
+          </div>
+        </div>
+
+        <!-- ======= RINGKASAN BAB 2 ======= -->
+        <div class="content-panel" id="panel-ringkasan-2">
+          <div class="content-breadcrumb"><span>Bab 2</span><span class="breadcrumb-sep">›</span><span>Ringkasan</span></div>
+          <h1 class="content-title">Ringkasan Bab 2: Alur Rangkaian Ibadah</h1>
+          <div class="content-meta"><span class="meta-tag">Ringkasan</span></div>
+          <div class="content-block">
+            <div class="summary-card">
+              <h4>2.1 | Alur Ibadah Haji — 9 Tahapan (8–13 Zulhijjah)</h4>
+              <p>Wuquf di Arafah (tahap 3) adalah PUNCAK & INTI haji. Tanpanya, haji tidak sah dan harus diulang.</p>
+            </div>
+            <img src="https://i.ibb.co.com/0jbcq9jF/Screenshot-2026-05-18-092153.png" alt="Ringkasan Alur Haji" class="content-img" onerror="this.style.display='none'" />
+            <div class="summary-card">
+              <h4>2.2 | Alur Ibadah Umroh — 4 Tahapan</h4>
+              <p>Umroh lebih ringkas dari haji. Tidak ada wuquf di Arafah, bisa dilakukan kapan saja.</p>
+            </div>
+            <img src="https://i.ibb.co.com/CK9sLwFR/Screenshot-2026-05-18-092222.png" alt="Ringkasan Alur Umroh" class="content-img" onerror="this.style.display='none'" />
+          </div>
+        </div>
+
+        <!-- ======= 2.1 Alur Haji ======= -->
+        <div class="content-panel" id="panel-2-1">
+          <div class="content-breadcrumb"><span>Bab 2</span><span class="breadcrumb-sep">›</span><span>2.1 Alur Rangkaian Ibadah Haji</span></div>
+          <h1 class="content-title">Alur Rangkaian Ibadah Haji</h1>
+          <div class="content-meta"><span class="meta-tag">Materi + Video</span></div>
+          <div class="content-block">
+            <img src="https://i.ibb.co.com/PvfS4JNm/Chat-GPT-Image-2-Mei-2026-14-36-10.png" alt="Bagan Alur Ibadah Haji" class="content-img" onerror="this.style.display='none'" />
+            <p class="img-caption">Bagan alur rangkaian ibadah haji dari hari 8 hingga 13 Zulhijjah</p>
+            <div class="step-list">
+              <div class="step-item"><div class="step-num">1</div><div class="step-content"><h4>Ihram Haji (8 Dzulhijjah)</h4><p>Mandi sunnah, pakai wewangian di tubuh, mengenakan pakaian ihram, niat haji. Semua larangan ihram mulai berlaku sejak saat ini.</p></div></div>
+              <div class="step-item"><div class="step-num">2</div><div class="step-content"><h4>Mabit di Mina / Hari Tarwiyah (8 Dzulhijjah)</h4><p>Bergerak menuju Mina untuk bermalam. Shalat 5 waktu secara qashar (diringkas) namun tidak dijam'. Ini adalah sunnah muakkadah.</p></div></div>
+              <div class="step-item"><div class="step-num">3</div><div class="step-content"><h4>⭐ Wukuf di Arafah (9 Dzulhijjah) — PUNCAK HAJI</h4><p>Inti ibadah haji. Dilaksanakan dari tergelincirnya matahari hingga terbenam. Khutbah, shalat jam' qashar, perbanyak doa menghadap kiblat.</p></div></div>
+              <div class="step-item"><div class="step-num">4</div><div class="step-content"><h4>Mabit di Muzdalifah (Malam 10 Dzulhijjah)</h4><p>Berangkat setelah wukuf. Mabit hingga lewat tengah malam. Ambil 7 batu kerikil. Shalat Maghrib & Isya jam' takhir qashar.</p></div></div>
+              <div class="step-item"><div class="step-num">5</div><div class="step-content"><h4>Lontar Jumrah Aqabah & Tahallul Awal (10 Dzulhijjah)</h4><p>Lempar 7 kerikil ke pilar Aqabah, lalu cukur rambut (Tahallul Awal). Larangan ihram dicabut kecuali jimak.</p></div></div>
+              <div class="step-item"><div class="step-num">6</div><div class="step-content"><h4>Penyembelihan Hewan Dam (10–13 Dzulhijjah)</h4><p>Wajib bagi Haji Tamattu': menyembelih seekor kambing sebagai hadyu/dam bentuk syukur kepada Allah.</p></div></div>
+              <div class="step-item"><div class="step-num">7</div><div class="step-content"><h4>Thawaf Ifadhah & Sa'i Haji</h4><p>Kembali ke Masjidil Haram. Thawaf 7 putaran dan Sa'i 7 kali. Setelah ini: Tahallul Tsani — semua larangan ihram hilang.</p></div></div>
+              <div class="step-item"><div class="step-num">8</div><div class="step-content"><h4>Mabit di Mina & Lontar 3 Jumrah (11–13 Dzulhijjah)</h4><p>Hari Tasyrik: lempar Jumrah Ula, Wustha, Aqabah tiap hari. Nafar Awal (12 Dzulhijjah) atau Nafar Tsani (13 Dzulhijjah).</p></div></div>
+              <div class="step-item"><div class="step-num">9</div><div class="step-content"><h4>Thawaf Wada' — Perpisahan</h4><p>Thawaf perpisahan sebelum meninggalkan Makkah. Tidak disertai sa'i.</p></div></div>
+            </div>
+            <!-- Video Canva Alur Haji -->
+            <h3 style="margin-top:32px;">Video Presentasi Alur Haji</h3>
+            <div class="embed-container">
+              <iframe loading="lazy" src="https://www.canva.com/design/DAHJ-Qxs2Go/bBDAzWFlHPs9zzYV1C3BlA/watch?embed" allowfullscreen="allowfullscreen" allow="fullscreen"></iframe>
+            </div>
+            <p class="img-caption">Presentasi alur ibadah haji oleh Zayyan Novalaziz</p>
+          </div>
+        </div>
+
+        <!-- ======= 2.2 Alur Umroh ======= -->
+        <div class="content-panel" id="panel-2-2">
+          <div class="content-breadcrumb"><span>Bab 2</span><span class="breadcrumb-sep">›</span><span>2.2 Alur Rangkaian Ibadah Umroh</span></div>
+          <h1 class="content-title">Alur Rangkaian Ibadah Umroh</h1>
+          <div class="content-meta"><span class="meta-tag">Materi + Video</span></div>
+          <div class="content-block">
+            <div class="step-list">
+              <div class="step-item"><div class="step-num">1</div><div class="step-content"><h4>Ihram (Niat & Pakaian Ihram di Miqat)</h4><p>Mandi, kenakan kain putih (pria) / pakaian syariat (wanita). Ucapkan niat dengan penuh keyakinan. "Sesungguhnya setiap amal tergantung pada niatnya." (HR. Bukhari)</p></div></div>
+              <div class="step-item"><div class="step-num">2</div><div class="step-content"><h4>Tawaf (Mengelilingi Ka'bah 7 Kali)</h4><p>Esensi ibadah umroh. Mengelilingi Ka'bah berlawanan arah jarum jam sebanyak 7 kali sambil berdoa dan berdzikir.</p></div></div>
+              <div class="step-item"><div class="step-num">3</div><div class="step-content"><h4>Sa'i (Berjalan Antara Shafa dan Marwah)</h4><p>7 perjalanan antara Bukit Shafa dan Marwah, menghidupkan kembali perjuangan Siti Hajar mencari air untuk Nabi Ismail AS.</p></div></div>
+              <div class="step-item"><div class="step-num">4</div><div class="step-content"><h4>Tahallul (Memotong Rambut)</h4><p>Lambang ketaatan dan menanggalkan ego serta hal-hal duniawi. Menandai selesainya rangkaian ibadah umroh.</p></div></div>
+              <div class="step-item"><div class="step-num">★</div><div class="step-content"><h4>Tertib — Mengikuti Semua Rukun Berurutan</h4><p>Seluruh rangkaian harus ditunaikan tepat sesuai tuntunan sunnah tanpa terlewatkan.</p></div></div>
+            </div>
+
+            <img src="https://i.ibb.co.com/DHZXk0wh/Panduan-Persiapan-dan-Alur-Umrah.png" alt="Panduan Persiapan dan Alur Umroh" class="content-img" onerror="this.style.display='none'" />
+            <p class="img-caption">Infografis panduan persiapan dan alur umroh</p>
+            <img src="https://i.ibb.co.com/cSByW2J7/Whats-App-Image-2026-05-18-at-10-49-58.jpg" alt="Gambar Alur Umroh" class="content-img" onerror="this.style.display='none'" />
+
+            <!-- Video Canva Alur Umroh -->
+            <h3 style="margin-top:28px;">Video Presentasi Alur Umroh</h3>
+            <div class="embed-container">
+              <iframe loading="lazy" src="https://www.canva.com/design/DAHJ9if9Mc8/BWs9rZduBBT6WWXb2ylNbw/watch?embed" allowfullscreen="allowfullscreen" allow="fullscreen"></iframe>
+            </div>
+            <p class="img-caption">Presentasi alur ibadah umroh oleh Areta Farah Maharani</p>
+          </div>
+        </div>
+
+        <!-- ======= 2.3 Kuis ======= -->
+        <div class="content-panel" id="panel-2-3">
+          <div class="content-breadcrumb"><span>Bab 2</span><span class="breadcrumb-sep">›</span><span>Kuis Bab 2</span></div>
+          <h1 class="content-title">📝 Kuis: Alur Rangkaian Ibadah</h1>
+          <div class="content-meta"><span class="meta-tag content-type-tag">📝 Kuis Google Form</span></div>
+          <div class="content-block">
+            <div class="info-box">🎯 Uji pemahamanmu tentang urutan alur ibadah haji dan umroh!</div>
+            <a href="https://forms.gle/4zRzbkBkVrNCM9168" target="_blank" class="quiz-btn">📝 Kerjakan Kuis Bab 2 →</a>
+          </div>
+        </div>
+
+        <!-- ======= 2.4 Game Haji Flow ======= -->
+        <div class="content-panel" id="panel-2-4">
+          <div class="content-breadcrumb"><span>Bab 2</span><span class="breadcrumb-sep">›</span><span>Game Haji Flow</span></div>
+          <h1 class="content-title">🎮 Game: Haji Flow — Susun Alur Mabrur</h1>
+          <div class="content-meta"><span class="meta-tag content-type-tag">🎮 Mini Game</span></div>
+          <div class="content-block">
+            <div class="info-box">🎯 Susun kartu-kartu alur ibadah haji secara berurutan dengan cara drag & drop!</div>
+            <div class="game-container">
+              <iframe id="game2-frame" src="about:blank" allowfullscreen></iframe>
+            </div>
+            <button onclick="loadGame2()" class="quiz-btn" style="margin-top:8px;">▶ Muat Game</button>
+          </div>
+        </div>
+
+        <!-- ======= RINGKASAN BAB 3 ======= -->
+        <div class="content-panel" id="panel-ringkasan-3">
+          <div class="content-breadcrumb"><span>Bab 3</span><span class="breadcrumb-sep">›</span><span>Ringkasan</span></div>
+          <h1 class="content-title">Ringkasan Bab 3: Ziarah & Kota Suci</h1>
+          <div class="content-meta"><span class="meta-tag">Ringkasan</span></div>
+          <div class="content-block">
+            <div class="summary-card">
+              <h4>9 Adab di Masjid Nabawi</h4>
+              <p>Shalat di Masjid Nabawi nilainya 1.000x shalat biasa. Jaga adab agar ibadah bernilai lebih.</p>
+            </div>
+            <img src="https://i.ibb.co.com/7x8Y3NRZ/Screenshot-2026-05-18-092245.png" alt="Ringkasan Adab Masjid Nabawi" class="content-img" onerror="this.style.display='none'" />
+          </div>
+        </div>
+
+        <!-- ======= 3.1 Keutamaan Makkah & Madinah ======= -->
+        <div class="content-panel" id="panel-3-1">
+          <div class="content-breadcrumb"><span>Bab 3</span><span class="breadcrumb-sep">›</span><span>3.1 Keutamaan Makkah & Madinah</span></div>
+          <h1 class="content-title">Keutamaan Makkah & Madinah</h1>
+          <div class="content-meta"><span class="meta-tag content-type-tag">📽️ Presentasi</span></div>
+          <div class="content-block">
+            <div class="embed-container">
+              <iframe loading="lazy" src="https://www.canva.com/design/DAHIf-sXLVc/xY1zw2fpSDof6yYyU6dX6Q/view?embed" allowfullscreen="allowfullscreen" allow="fullscreen"></iframe>
+            </div>
+            <p class="img-caption">Presentasi keutamaan Makkah & Madinah oleh Areta Farah Maharani</p>
+          </div>
+        </div>
+
+        <!-- ======= 3.2 Adab Masjid Nabawi ======= -->
+        <div class="content-panel" id="panel-3-2">
+          <div class="content-breadcrumb"><span>Bab 3</span><span class="breadcrumb-sep">›</span><span>3.2 Adab di Masjid Nabawi</span></div>
+          <h1 class="content-title">Adab di Masjid Nabawi</h1>
+          <div class="content-meta"><span class="meta-tag">Materi</span></div>
+          <div class="content-block">
+            <div class="adab-list">
+              <div class="adab-item"><div class="adab-num">1</div><p><strong>Meluruskan Niat:</strong> Datang ke masjid dengan niat ibadah kepada Allah, shalat berjamaah, dan menuntut ilmu.</p></div>
+              <div class="adab-item"><div class="adab-num">2</div><p><strong>Masuk dengan Adab:</strong> Masuk kaki kanan, membaca doa masuk masjid, tidak berdesakan.</p></div>
+              <div class="adab-item"><div class="adab-num">3</div><p><strong>Menjaga Ketenangan:</strong> Tidak berbicara keras, tidak bermain HP berlebihan, tidak bercanda berisik.</p></div>
+              <div class="adab-item"><div class="adab-num">4</div><p><strong>Shalat Tahiyatul Masjid:</strong> Disunnahkan shalat 2 rakaat sebelum duduk.</p></div>
+              <div class="adab-item"><div class="adab-num">5</div><p><strong>Adab di Raudhah:</strong> Area antara rumah Nabi dan mimbar. Tidak berebut kasar, perbanyak doa dan shalat.</p></div>
+              <div class="adab-item"><div class="adab-num">6</div><p><strong>Ziarah ke Makam Nabi ﷺ:</strong> Ucapkan salam sopan. Doa hanya kepada Allah, tidak kepada selain-Nya (hindari syirik).</p></div>
+              <div class="adab-item"><div class="adab-num">7</div><p><strong>Menjaga Kebersihan:</strong> Tidak buang sampah sembarangan, jaga wudhu, berpakaian rapi.</p></div>
+              <div class="adab-item"><div class="adab-num">8</div><p><strong>Menghormati Jamaah Lain:</strong> Tidak menyerobot tempat, saling membantu, bersabar.</p></div>
+              <div class="adab-item"><div class="adab-num">9</div><p><strong>Memperbanyak Ibadah:</strong> Dzikir, membaca Al-Qur'an, shalat sunnah, berdoa.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ======= 3.3 Adab Masjidil Haram ======= -->
+        <div class="content-panel" id="panel-3-3">
+          <div class="content-breadcrumb"><span>Bab 3</span><span class="breadcrumb-sep">›</span><span>3.3 Adab di Masjidil Haram</span></div>
+          <h1 class="content-title">Adab di Masjidil Haram</h1>
+          <div class="content-meta"><span class="meta-tag">Materi</span></div>
+          <div class="content-block">
+            <div class="arabic-text">اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ</div>
+            <p class="arabic-latin">Allāhummaf taḥlī abwāba raḥmatik</p>
+            <p class="arabic-arti"><em>"Ya Allah, bukakanlah untukku pintu-pintu rahmat-Mu." (Doa masuk masjid)</em></p>
+            <div class="adab-list">
+              <div class="adab-item"><div class="adab-num">1</div><p><strong>Meluruskan Niat:</strong> Datang dengan niat ibadah karena Allah, bukan pamer atau foto semata.</p></div>
+              <div class="adab-item"><div class="adab-num">2</div><p><strong>Menjaga Kesucian:</strong> Berwudhu, pakai pakaian bersih dan sopan, tidak buang sampah.</p></div>
+              <div class="adab-item"><div class="adab-num">3</div><p><strong>Masuk dengan Tenang:</strong> Dahulukan kaki kanan dan baca doa masuk masjid.</p></div>
+              <div class="adab-item"><div class="adab-num">4</div><p><strong>Menjaga Suara:</strong> Tidak berbicara keras, tidak bercanda berlebihan, hormati suasana khusyuk.</p></div>
+              <div class="adab-item"><div class="adab-num">5</div><p><strong>Memperbanyak Ibadah:</strong> Shalat sunnah, baca Al-Qur'an, dzikir, doa, tawaf jika mampu.</p></div>
+              <div class="adab-item"><div class="adab-num">6</div><p><strong>Tidak Berebut:</strong> Saat tawaf atau mencium Hajar Aswad: utamakan keselamatan, jangan menyakiti jamaah lain.</p></div>
+              <div class="adab-item"><div class="adab-num">7</div><p><strong>Menjaga Akhlak:</strong> Sopan, saling membantu, hormati jamaah dari berbagai negara.</p></div>
+              <div class="adab-item"><div class="adab-num">8</div><p><strong>Isi Waktu Bermanfaat:</strong> Hindari bermain HP berlebihan, mengobrol sia-sia, atau tidur berlebihan.</p></div>
+              <div class="adab-item"><div class="adab-num">9</div><p><strong>Patuhi Petugas:</strong> Ikuti arahan petugas keamanan agar ibadah berjalan tertib dan aman.</p></div>
+              <div class="adab-item"><div class="adab-num">10</div><p><strong>Keluar dengan Doa:</strong> Kaki kiri terlebih dahulu, baca doa keluar masjid: "Allāhumma innī as'aluka min faḍlik".</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ======= 3.4 Video Situs Sejarah ======= -->
+        <div class="content-panel" id="panel-3-4">
+          <div class="content-breadcrumb"><span>Bab 3</span><span class="breadcrumb-sep">›</span><span>3.4 Situs Sejarah</span></div>
+          <h1 class="content-title">Situs Sejarah di Tanah Suci</h1>
+          <div class="content-meta"><span class="meta-tag content-type-tag">🎬 Video YouTube</span></div>
+          <div class="content-block">
+            <div class="info-box">📹 Tonton video berikut untuk mengenal situs-situs bersejarah di Makkah dan Madinah.</div>
+            <div class="embed-container">
+              <iframe loading="lazy" src="https://www.youtube.com/embed/nj519pIK_-U?si=rOJJ5asfk5F7fFyh" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+            </div>
+            <p class="img-caption">Video situs sejarah di Tanah Suci</p>
+          </div>
+        </div>
+
+        <!-- ======= 3.5 Kuis ======= -->
+        <div class="content-panel" id="panel-3-5">
+          <div class="content-breadcrumb"><span>Bab 3</span><span class="breadcrumb-sep">›</span><span>Kuis Bab 3</span></div>
+          <h1 class="content-title">📝 Kuis: Ziarah & Kota Suci</h1>
+          <div class="content-meta"><span class="meta-tag content-type-tag">📝 Kuis Google Form</span></div>
+          <div class="content-block">
+            <div class="info-box">🎯 Uji pemahamanmu tentang adab dan keutamaan kota suci Makkah dan Madinah!</div>
+            <a href="https://forms.gle/NveDgAS1js8X9pSw9" target="_blank" class="quiz-btn">📝 Kerjakan Kuis Bab 3 →</a>
+          </div>
+        </div>
+
+        <!-- ======= 3.6 Game Tur Bus ======= -->
+        <div class="content-panel" id="panel-3-6">
+          <div class="content-breadcrumb"><span>Bab 3</span><span class="breadcrumb-sep">›</span><span>Game Tur Bus</span></div>
+          <h1 class="content-title">🎮 Game: Tur Bus Bersejarah</h1>
+          <div class="content-meta"><span class="meta-tag content-type-tag">🎮 Mini Game</span></div>
+          <div class="content-block">
+            <div class="info-box">🚌 Kendarai bus jamaah haji melewati bukit pasir! Kumpulkan Air Zamzam dan jawab kuis di setiap tempat bersejarah.</div>
+            <div class="game-container">
+              <iframe id="game3-frame" src="about:blank" allowfullscreen></iframe>
+            </div>
+            <button onclick="loadGame3()" class="quiz-btn" style="margin-top:8px;">▶ Muat Game</button>
+          </div>
+        </div>
+
+        <!-- ======= RINGKASAN BAB 4 ======= -->
+        <div class="content-panel" id="panel-ringkasan-4">
+          <div class="content-breadcrumb"><span>Bab 4</span><span class="breadcrumb-sep">›</span><span>Ringkasan</span></div>
+          <h1 class="content-title">Ringkasan Bab 4: Kumpulan Doa</h1>
+          <div class="content-meta"><span class="meta-tag">Ringkasan</span></div>
+          <div class="content-block">
+            <div class="summary-card">
+              <h4>4.1 | Doa-Doa Penting Selama Manasik Haji & Umroh</h4>
+              <p>Doa hanya kepada Allah SWT. Talbiyah dibaca terus dari ihram hingga lontar jumrah pertama.</p>
+            </div>
+            <img src="https://i.ibb.co.com/jk3SksTX/Screenshot-2026-05-18-092308.png" alt="Ringkasan Doa Manasik" class="content-img" onerror="this.style.display='none'" />
+          </div>
+        </div>
+
+        <!-- ======= 4 Semua Doa ======= -->
+        <div class="content-panel" id="panel-4-doa">
+          <div class="content-breadcrumb"><span>Bab 4</span><span class="breadcrumb-sep">›</span><span>Semua Doa Manasik</span></div>
+          <h1 class="content-title">Kumpulan Doa-Doa Manasik</h1>
+          <div class="content-meta"><span class="meta-tag">Materi — Hafalan Doa</span></div>
+          <div class="content-block">
+            <div class="info-box">🤲 Pelajari dan hafalkan doa-doa penting berikut. Klik gambar untuk memperbesar.</div>
+            <div class="doa-grid">
+              <div class="doa-card">
+                <img src="https://i.ibb.co.com/mrcNw3JC/Screenshot-2026-05-18-075541.png" alt="Doa Niat Ihram" onerror="this.style.display='none'" />
+                <div class="doa-card-label">4.1 — Doa Niat Ihram</div>
+              </div>
+              <div class="doa-card">
+                <img src="https://i.ibb.co.com/wrN9CHsg/Screenshot-2026-05-18-080533.png" alt="Doa Talbiyah" onerror="this.style.display='none'" />
+                <div class="doa-card-label">4.2 — Doa Talbiyah</div>
+              </div>
+              <div class="doa-card">
+                <img src="https://i.ibb.co.com/KxgcDJst/Screenshot-2026-05-18-080814.png" alt="Doa Masuk Masjid" onerror="this.style.display='none'" />
+                <div class="doa-card-label">4.3 — Doa Masuk Masjid</div>
+              </div>
+              <div class="doa-card">
+                <img src="https://i.ibb.co.com/T6KcnMj/Screenshot-2026-05-18-081156.png" alt="Doa Melihat Ka'bah" onerror="this.style.display='none'" />
+                <div class="doa-card-label">4.4 — Doa Melihat Ka'bah</div>
+              </div>
+              <div class="doa-card">
+                <img src="https://i.ibb.co.com/cSd27pX4/Screenshot-2026-05-18-081412.png" alt="Doa Tawaf" onerror="this.style.display='none'" />
+                <div class="doa-card-label">4.5 — Doa Tawaf</div>
+              </div>
+              <div class="doa-card">
+                <img src="https://i.ibb.co.com/VYWCBbdG/Screenshot-2026-05-18-081747.png" alt="Doa Sa'i" onerror="this.style.display='none'" />
+                <div class="doa-card-label">4.6 — Doa Sa'i</div>
+              </div>
+              <div class="doa-card">
+                <img src="https://i.ibb.co.com/NdQnnL0x/Screenshot-2026-05-18-081935.png" alt="Doa Wukuf di Arafah" onerror="this.style.display='none'" />
+                <div class="doa-card-label">4.7 — Doa Wukuf di Arafah</div>
+              </div>
+              <div class="doa-card">
+                <img src="https://i.ibb.co.com/yF3DfRrQ/Screenshot-2026-05-18-082157.png" alt="Doa di Muzdalifah" onerror="this.style.display='none'" />
+                <div class="doa-card-label">4.8 — Doa di Muzdalifah</div>
+              </div>
+              <div class="doa-card">
+                <img src="https://i.ibb.co.com/FqCXWxRL/Screenshot-2026-05-18-082325.png" alt="Doa Lempar Jumrah" onerror="this.style.display='none'" />
+                <div class="doa-card-label">4.9 — Doa Lempar Jumrah</div>
+              </div>
+              <div class="doa-card">
+                <img src="https://i.ibb.co.com/N20bqx33/Screenshot-2026-05-18-082628.png" alt="Doa Tahallul" onerror="this.style.display='none'" />
+                <div class="doa-card-label">4.10 — Doa Tahallul</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ======= 4 Kuis Doa ======= -->
+        <div class="content-panel" id="panel-4-kuis">
+          <div class="content-breadcrumb"><span>Bab 4</span><span class="breadcrumb-sep">›</span><span>Kuis Doa</span></div>
+          <h1 class="content-title">📝 Kuis: Doa-Doa Manasik</h1>
+          <div class="content-meta"><span class="meta-tag content-type-tag">📝 Kuis Google Form</span></div>
+          <div class="content-block">
+            <div class="info-box">🎯 Uji hafalanmu tentang doa-doa manasik haji dan umroh!</div>
+            <a href="https://forms.gle/59TV4ypKtNaP2FmJA" target="_blank" class="quiz-btn">📝 Kerjakan Kuis Doa →</a>
+          </div>
+        </div>
+
+      </div><!-- /content-area -->
+    </main>
+
+  </div><!-- /lms-wrapper -->
+
+  <script src="script.js"></script>
+  <script>
+    // Jalankan inisialisasi LMS setelah DOM siap
+    document.addEventListener('DOMContentLoaded', function () {
+      initLMS();
+    });
+
+    // ====================================================
+    // Fungsi untuk memuat game ke dalam iframe
+    // Game dimuat saat tombol diklik agar halaman lebih ringan
+    // ====================================================
+
+    // Game 1: Haji Ninja (Bab 1)
+    function loadGame1() {
+      const frame = document.getElementById('game1-frame');
+      const gameHTML = `<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no"><title>Haji Ninja</title><script src="https://cdn.tailwindcss.com"><\/script><link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Inter:wght@400;600;800&display=swap" rel="stylesheet"><style>body{margin:0;overflow:hidden;background-color:#0f172a;font-family:'Inter',sans-serif;touch-action:none}h1,h2,h3,.brand-font{font-family:'Fredoka One',cursive}canvas{display:block;width:100vw;height:100vh;background:linear-gradient(135deg,#064e3b 0%,#022c22 100%)}#ui-layer{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:20px;box-sizing:border-box;z-index:10}.interactive-ui{pointer-events:auto}.menu-overlay{position:absolute;inset:0;background:rgba(0,0,0,0.8);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:20;backdrop-filter:blur(5px)}.btn{background:linear-gradient(to bottom,#f59e0b,#d97706);color:white;border:4px solid #fffbeb;padding:12px 32px;font-size:1.5rem;border-radius:999px;box-shadow:0 10px 15px -3px rgba(0,0,0,0.5);transition:transform 0.1s,box-shadow 0.1s;cursor:pointer;text-transform:uppercase}.btn:active{transform:scale(0.95)}.life-icon{color:#ef4444;font-size:2rem;text-shadow:0 2px 4px rgba(0,0,0,0.5)}.life-lost{color:#4b5563}<\/style><\/head><body><canvas id="gameCanvas"><\/canvas><div id="ui-layer" class="hidden"><div class="flex justify-between items-start w-full"><div class="bg-black/40 backdrop-blur-md rounded-2xl p-4 border border-white/20"><div class="text-white/80 text-sm uppercase tracking-wider font-bold">Skor<\/div><div id="scoreDisplay" class="text-white brand-font text-4xl">0<\/div><\/div><div class="flex flex-col items-end"><div id="livesDisplay" class="flex gap-1 mb-2"><span class="life-icon brand-font">❤<\/span><span class="life-icon brand-font">❤<\/span><span class="life-icon brand-font">❤<\/span><\/div><div class="bg-black/40 backdrop-blur-md rounded-xl px-4 py-2 border border-white/20 text-white text-right"><span class="text-sm opacity-80 font-semibold">Level <span id="levelDisplay">1<\/span>/3<\/span><\/div><\/div><\/div><div class="w-full text-center pb-8"><div id="targetQuestion" class="inline-block bg-emerald-600/90 text-white border-4 border-emerald-400 rounded-3xl px-8 py-4 shadow-2xl brand-font text-2xl md:text-4xl max-w-2xl transform transition-transform duration-300">Target Pertanyaan<\/div><\/div><\/div><div id="mainMenu" class="menu-overlay interactive-ui"><div class="bg-white/10 p-8 md:p-12 rounded-3xl border border-white/20 shadow-2xl text-center max-w-2xl mx-4"><h1 class="text-5xl md:text-7xl text-yellow-400 mb-4 drop-shadow-lg brand-font tracking-wide">HAJI NINJA<\/h1><p class="text-white text-lg md:text-xl mb-8 opacity-90">Iris (Slice) jawaban yang BENAR sesuai target.<br>Hindari jawaban yang SALAH (Bom)!<\/p><div class="bg-black/30 rounded-xl p-4 mb-8 text-left text-white/80 text-sm space-y-2"><p>📖 Materi: Syarat Wajib, Rukun & Hal yang membatalkan.<\/p><p>🔪 Cara Main: Geser layar (swipe) untuk memotong objek.<\/p><\/div><button id="startBtn" class="btn brand-font">Mulai Bermain<\/button><\/div><\/div><div id="gameOverMenu" class="menu-overlay interactive-ui hidden"><div class="bg-white/10 p-8 md:p-12 rounded-3xl border border-white/20 shadow-2xl text-center max-w-md mx-4"><h2 id="gameOverTitle" class="text-5xl text-white mb-2 drop-shadow-md brand-font">Permainan Selesai<\/h2><p id="gameOverMsg" class="text-emerald-300 text-lg mb-6 font-semibold">Belajar lagi yuk!<\/p><div class="bg-black/40 rounded-2xl p-6 mb-8"><p class="text-white/80 uppercase text-sm font-bold tracking-widest mb-1">Skor Akhir<\/p><p id="finalScore" class="text-6xl text-yellow-400 brand-font drop-shadow-md">0<\/p><\/div><button id="restartBtn" class="btn brand-font">Main Lagi<\/button><\/div><\/div><script>const canvas=document.getElementById('gameCanvas');const ctx=canvas.getContext('2d');let width,height;const uiLayer=document.getElementById('ui-layer');const mainMenu=document.getElementById('mainMenu');const gameOverMenu=document.getElementById('gameOverMenu');const scoreDisplay=document.getElementById('scoreDisplay');const livesDisplay=document.getElementById('livesDisplay');const levelDisplay=document.getElementById('levelDisplay');const targetQuestion=document.getElementById('targetQuestion');const finalScoreDisplay=document.getElementById('finalScore');const gameOverTitle=document.getElementById('gameOverTitle');const gameOverMsg=document.getElementById('gameOverMsg');const levelData=[{target:"Iris SYARAT WAJIB Haji!",correct:["Islam","Baligh","Berakal","Merdeka","Mampu (Fisik)","Mampu (Dana)"],wrong:["Zakat","Puasa","Syawal","Arafah","Mabit","Tahallul"]},{target:"Iris yang MEMBATALKAN Haji!",correct:["Jimak sblm Tahallul","Tinggalkan Wukuf","Tdk Tawaf Ifadhah","Tinggalkan Sa'i"],wrong:["Potong Kuku","Pakai Parfum","Mabit Muzdalifah","Tdk Lempar Jumrah","Pakai Pakaian Berjahit"]},{target:"Iris RUKUN & AMALAN Haji!",correct:["Ihram","Wukuf di Arafah","Tawaf Ifadhah","Sa'i","Tahallul","Tertib"],wrong:["Unta","Sapi","Kambing","Fidyah","Puasa 3 Hari","Dam"]}];let state={isPlaying:false,score:0,lives:3,currentLevel:0,itemsSpawnedInLevel:0,maxItemsPerLevel:15,frames:0};let objects=[],particles=[],floatingTexts=[],bladePath=[],isSwiping=false;function resize(){width=window.innerWidth;height=window.innerHeight;canvas.width=width;canvas.height=height}window.addEventListener('resize',resize);resize();class GameObj{constructor(text,isCorrect){this.text=text;this.isCorrect=isCorrect;this.radius=Math.max(50,text.length*4.5);this.x=Math.random()*(width-this.radius*2)+this.radius;this.y=height+this.radius+10;this.vy=-12-Math.random()*4;const centerX=width/2;const distanceToCenter=centerX-this.x;this.vx=(distanceToCenter/60)+(Math.random()*2-1);this.gravity=0.15+(state.currentLevel*0.02);this.rotation=Math.random()*Math.PI*2;this.rotationSpeed=(Math.random()-0.5)*0.1;if(this.isCorrect){this.color1='#34d399';this.color2='#059669'}else{this.color1='#f87171';this.color2='#dc2626'}this.sliced=false;this.active=true}update(){this.x+=this.vx;this.y+=this.vy;this.vy+=this.gravity;this.rotation+=this.rotationSpeed;if(this.y>height+this.radius+50){this.active=false;if(this.isCorrect&&!this.sliced&&state.isPlaying){loseLife();createFloatingText("Terlewat!",this.x,height-50,'#ef4444')}}}draw(ctx){if(!this.active)return;ctx.save();ctx.translate(this.x,this.y);ctx.rotate(this.rotation);ctx.beginPath();ctx.arc(0,0,this.radius,0,Math.PI*2);const grad=ctx.createRadialGradient(-this.radius/3,-this.radius/3,0,0,0,this.radius);if(this.isCorrect){grad.addColorStop(0,'#a7f3d0');grad.addColorStop(1,'#059669')}else{grad.addColorStop(0,'#fca5a5');grad.addColorStop(1,'#991b1b')}ctx.fillStyle=grad;ctx.fill();ctx.lineWidth=4;ctx.strokeStyle='rgba(255,255,255,0.3)';ctx.stroke();ctx.rotate(this.rotation*0.5);ctx.fillStyle='white';ctx.font='bold 16px Inter';ctx.textAlign='center';ctx.textBaseline='middle';const words=this.text.split(' ');if(words.length>1){ctx.fillText(words.slice(0,Math.ceil(words.length/2)).join(' '),0,-10);ctx.fillText(words.slice(Math.ceil(words.length/2)).join(' '),0,12)}else{ctx.fillText(this.text,0,0)}ctx.restore()}}class Particle{constructor(x,y,color){this.x=x;this.y=y;this.vx=(Math.random()-0.5)*10;this.vy=(Math.random()-0.5)*10;this.radius=Math.random()*6+2;this.life=1.0;this.decay=Math.random()*0.02+0.02;this.color=color}update(){this.x+=this.vx;this.y+=this.vy;this.life-=this.decay}draw(ctx){ctx.globalAlpha=this.life;ctx.fillStyle=this.color;ctx.beginPath();ctx.arc(this.x,this.y,this.radius,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1.0}}class FloatingText{constructor(text,x,y,color){this.text=text;this.x=x;this.y=y;this.color=color;this.life=1.0;this.vy=-2}update(){this.y+=this.vy;this.life-=0.02}draw(ctx){ctx.globalAlpha=Math.max(0,this.life);ctx.fillStyle=this.color;ctx.font='bold 24px Fredoka One';ctx.textAlign='center';ctx.strokeStyle='white';ctx.lineWidth=3;ctx.strokeText(this.text,this.x,this.y);ctx.fillText(this.text,this.x,this.y);ctx.globalAlpha=1.0}}function spawnObject(){if(!state.isPlaying||state.itemsSpawnedInLevel>=state.maxItemsPerLevel)return;const lvlData=levelData[state.currentLevel];const isCorrect=Math.random()>0.4;let textArray=isCorrect?lvlData.correct:lvlData.wrong;let text=textArray[Math.floor(Math.random()*textArray.length)];objects.push(new GameObj(text,isCorrect));state.itemsSpawnedInLevel++;if(state.itemsSpawnedInLevel>=state.maxItemsPerLevel){setTimeout(checkLevelComplete,3000)}}function createExplosion(x,y,color){for(let i=0;i<20;i++)particles.push(new Particle(x,y,color))}function createFloatingText(text,x,y,color){floatingTexts.push(new FloatingText(text,x,y,color))}function updateLivesDisplay(){let html='';for(let i=0;i<3;i++){if(i<state.lives)html+='<span class="life-icon brand-font">❤<\/span>';else html+='<span class="life-icon life-lost brand-font">✖<\/span>'}livesDisplay.innerHTML=html}function addScore(points){state.score+=points;scoreDisplay.textContent=state.score}function loseLife(){state.lives--;updateLivesDisplay();if(state.lives<=0)endGame(false)}function checkLevelComplete(){if(!state.isPlaying)return;const hasActiveObjects=objects.some(o=>o.active);if(!hasActiveObjects){state.currentLevel++;if(state.currentLevel>=levelData.length)endGame(true);else startLevel(state.currentLevel)}else setTimeout(checkLevelComplete,1000)}function distToSegmentSquared(p,v,w){const l2=(w.x-v.x)**2+(w.y-v.y)**2;if(l2===0)return(p.x-v.x)**2+(p.y-v.y)**2;let t=((p.x-v.x)*(w.x-v.x)+(p.y-v.y)*(w.y-v.y))/l2;t=Math.max(0,Math.min(1,t));return(p.x-(v.x+t*(w.x-v.x)))**2+(p.y-(v.y+t*(w.y-v.y)))**2}function checkSlices(){if(bladePath.length<2)return;const p1=bladePath[bladePath.length-2];const p2=bladePath[bladePath.length-1];objects.forEach(obj=>{if(!obj.active||obj.sliced)return;const distSq=distToSegmentSquared({x:obj.x,y:obj.y},p1,p2);if(distSq<=obj.radius*obj.radius){obj.sliced=true;obj.active=false;if(obj.isCorrect){createExplosion(obj.x,obj.y,'#10b981');createFloatingText("+10 Benar!",obj.x,obj.y,'#10b981');addScore(10)}else{createExplosion(obj.x,obj.y,'#ef4444');createFloatingText("SALAH!",obj.x,obj.y,'#ef4444');loseLife()}}})}function addBladePoint(x,y){bladePath.push({x,y});if(bladePath.length>10)bladePath.shift();checkSlices()}canvas.addEventListener('pointerdown',e=>{if(!state.isPlaying)return;isSwiping=true;bladePath=[];addBladePoint(e.clientX,e.clientY)});canvas.addEventListener('pointermove',e=>{if(!isSwiping||!state.isPlaying)return;addBladePoint(e.clientX,e.clientY)});window.addEventListener('pointerup',()=>{isSwiping=false});function startGame(){state.isPlaying=true;state.score=0;state.lives=3;state.currentLevel=0;scoreDisplay.textContent='0';updateLivesDisplay();mainMenu.classList.add('hidden');gameOverMenu.classList.add('hidden');uiLayer.classList.remove('hidden');objects=[];particles=[];floatingTexts=[];bladePath=[];startLevel(0);gameLoop()}function startLevel(levelIndex){state.itemsSpawnedInLevel=0;levelDisplay.textContent=(levelIndex+1);const lvlData=levelData[levelIndex];targetQuestion.textContent=lvlData.target}function endGame(isWin){state.isPlaying=false;uiLayer.classList.add('hidden');gameOverMenu.classList.remove('hidden');finalScoreDisplay.textContent=state.score;if(isWin){gameOverTitle.textContent="Alhamdulillah!";gameOverMsg.textContent="Kamu sudah memahami materi Haji & Umroh dengan baik."}else{gameOverTitle.textContent="Game Over";gameOverMsg.textContent="Ayo pelajari lagi syarat dan rukun Haji/Umroh."}}document.getElementById('startBtn').addEventListener('click',startGame);document.getElementById('restartBtn').addEventListener('click',startGame);function gameLoop(){if(!state.isPlaying)return;ctx.clearRect(0,0,width,height);state.frames++;const spawnRate=Math.max(30,80-(state.currentLevel*20));if(state.frames%spawnRate===0)spawnObject();for(let i=objects.length-1;i>=0;i--){let obj=objects[i];obj.update();obj.draw(ctx);if(!obj.active&&obj.y>height+200)objects.splice(i,1)}for(let i=particles.length-1;i>=0;i--){let p=particles[i];p.update();p.draw(ctx);if(p.life<=0)particles.splice(i,1)}for(let i=floatingTexts.length-1;i>=0;i--){let ft=floatingTexts[i];ft.update();ft.draw(ctx);if(ft.life<=0)floatingTexts.splice(i,1)}if(bladePath.length>0){ctx.beginPath();ctx.moveTo(bladePath[0].x,bladePath[0].y);for(let i=1;i<bladePath.length;i++)ctx.lineTo(bladePath[i].x,bladePath[i].y);ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=12;ctx.strokeStyle='rgba(255,255,255,0.2)';ctx.stroke();ctx.lineWidth=4;ctx.strokeStyle='#ffffff';ctx.stroke();if(!isSwiping)bladePath.shift();else if(bladePath.length>15)bladePath.shift()}requestAnimationFrame(gameLoop)}startGame();<\/script><\/body><\/html>`;
+      const blob = new Blob([gameHTML], { type: 'text/html' });
+      frame.src = URL.createObjectURL(blob);
+    }
+
+    // Game 2 & 3 dimuat dari srcdoc sederhana (src eksternal)
+    function loadGame2() {
+      // Buka game Haji Flow di tab baru karena ukurannya besar
+      const w = window.open('', '_blank');
+      w.document.write(`<html><head><title>Haji Flow</title></head><body style="margin:0;background:#0f172a;display:flex;align-items:center;justify-content:center;height:100vh;color:white;font-family:sans-serif;"><p>Game Haji Flow — pastikan file game ada di folder yang sama, atau salin kode dari prompt mahasiswa.</p></body></html>`);
+    }
+
+    function loadGame3() {
+      const w = window.open('', '_blank');
+      w.document.write(`<html><head><title>Tur Bus</title></head><body style="margin:0;background:#0f172a;display:flex;align-items:center;justify-content:center;height:100vh;color:white;font-family:sans-serif;"><p>Game Tur Bus — pastikan file game ada di folder yang sama.</p></body></html>`);
+    }
+  </script>
+</body>
+</html>
